@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Session Architect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- HEADER: App branding + dynamic session status  -->
+    <!-- ============================================= -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__logo">
+                <span class="header__logo-icon"></span>
+                Secure Session Architect
+            </h1>
+            <nav class="header__nav">
+                <!-- This status span should be updated by JS based on session state -->
+                <span class="header__status" id="sessionStatus">Guest</span>
+                <!-- Logout button: hidden by default, shown only when user is logged in -->
+                <button class="header__logout btn btn--ghost" id="logoutBtn" hidden>
+                    Logout
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================= -->
+    <!-- MAIN: Holds both Auth and Dashboard sections   -->
+    <!-- ============================================= -->
+    <main class="main">
+
+        <!-- ===================================================== -->
+        <!-- AUTH SECTION: Visible when no active session exists   -->
+        <!-- Contains togglable Login and Register forms           -->
+        <!-- ===================================================== -->
+        <section class="auth" id="authSection" aria-labelledby="authTitle">
+            <div class="auth__card">
+
+                <!-- Tab switcher between Login and Register -->
+                <div class="auth__tabs" role="tablist">
+                    <button
+                        class="auth__tab auth__tab--active"
+                        id="loginTab"
+                        role="tab"
+                        aria-selected="true"
+                        data-target="login">
+                        Login
+                    </button>
+                    <button
+                        class="auth__tab"
+                        id="registerTab"
+                        role="tab"
+                        aria-selected="false"
+                        data-target="register">
+                        Register
+                    </button>
+                </div>
+
+                <h2 class="auth__title" id="authTitle">Welcome Back</h2>
+                <p class="auth__subtitle">Sign in to access your dashboard</p>
+
+                <!-- ========================= -->
+                <!-- LOGIN FORM                -->
+                <!-- ========================= -->
+                <form class="form form--login" id="loginForm">
+
+                    <div class="form__group">
+                        <label class="form__label" for="loginEmail">Email</label>
+                        <input
+                            class="form__input"
+                            id="loginEmail"
+                            name="email">
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="loginPassword">Password</label>
+                        <div class="form__input-wrapper">
+                            <input
+                                class="form__input form__input--password"
+                                id="loginPassword"
+                                name="password">
+                            <!-- Password toggle (eye icon) placeholder -->
+                            <button
+                                class="form__toggle-password"
+                                data-target="loginPassword">
+                                <span class="form__toggle-icon">Show</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slot: error/success message container for login -->
+                    <div class="form__message" id="loginMessage" aria-live="polite"></div>
+
+                    <button class="btn btn--primary form__submit">
+                        Sign In
+                    </button>
+                </form>
+
+                <!-- ========================= -->
+                <!-- REGISTER FORM (hidden)    -->
+                <!-- ========================= -->
+                <form class="form form--register" id="registerForm" hidden>
+
+                    <div class="form__group">
+                        <label class="form__label" for="registerName">Full Name</label>
+                        <input
+                            class="form__input"
+                            id="registerName"
+                            name="name">
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="registerEmail">Email</label>
+                        <input
+                            class="form__input"
+                            id="registerEmail"
+                            name="email">
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="registerPassword">Password</label>
+                        <div class="form__input-wrapper">
+                            <input
+                                class="form__input form__input--password"
+                                id="registerPassword"
+                                name="password">
+                            <!-- Password toggle (eye icon) placeholder -->
+                            <button
+                                class="form__toggle-password"
+                                data-target="registerPassword">
+                                <span class="form__toggle-icon">Show</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slot: error/success message container for register -->
+                    <div class="form__message" id="registerMessage" aria-live="polite"></div>
+
+                    <button class="btn btn--primary form__submit">
+                        Create Account
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- DASHBOARD SECTION: Hidden by default                  -->
+        <!-- checkSession() should reveal this when logged in      -->
+        <!-- ===================================================== -->
+        <section class="dashboard" id="dashboardSection" aria-labelledby="dashboardTitle" hidden>
+
+            <div class="dashboard__header">
+                <h2 class="dashboard__title" id="dashboardTitle">Dashboard</h2>
+                <p class="dashboard__welcome">
+                    Welcome, <span class="dashboard__username" id="dashboardUsername">User</span>!
+                </p>
+            </div>
+
+            <div class="dashboard__grid">
+
+                <article class="dashboard__card">
+                    <h3 class="dashboard__card-title">Session Info</h3>
+                    <p class="dashboard__card-text">
+                        You are viewing protected content. Your session is active.
+                    </p>
+                </article>
+
+                <article class="dashboard__card">
+                    <h3 class="dashboard__card-title">Account</h3>
+                    <p class="dashboard__card-text" id="dashboardEmail">
+                        <!-- JS should populate the logged-in user's email here -->
+                    </p>
+                </article>
+
+                <article class="dashboard__card">
+                    <h3 class="dashboard__card-title">Actions</h3>
+                    <p class="dashboard__card-text">
+                        Use the logout button in the header to end your session.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Secure Session Architect — Educational Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
